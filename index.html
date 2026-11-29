@@ -8,7 +8,7 @@
 <meta name="description" content="Елена Шадрина — фотограф в Таиланде. Свадьбы, пары, женские портреты, семьи. Плёнка и цифра. Паттайя, Бангкок, Пхукет, острова.">
 <meta property="og:title" content="_____beyond_ · фотограф Елена Шадрина">
 <meta property="og:description" content="Свадьбы, пары, женские и семейные съёмки в Таиланде. Плёнка и цифра.">
-<meta property="og:image" content="img/wedding-02.jpg">
+<meta property="og:image" content="img/wed-20.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
@@ -122,9 +122,9 @@ section{padding-block:clamp(64px,9vw,120px)}
 .chip:hover{color:var(--ink);border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip sup{font-family:var(--f-mono);font-size:9px;margin-left:4px;opacity:.7}
-.sheet{columns:3 280px;column-gap:14px}
-.frame{break-inside:avoid;margin:0 0 14px;cursor:zoom-in;position:relative}
-.frame img{width:100%;height:auto;background:var(--paper-2);transition:opacity .3s}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.frame{margin:0;cursor:zoom-in;position:relative}
+.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--paper-2);transition:opacity .3s}
 .frame:hover img{opacity:.88}
 .frame[hidden]{display:none!important}
 
@@ -242,19 +242,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <section class="hero" id="hero">
   <div class="wrap hero-grid">
     <div class="hero-box">
-      <div class="eyebrow mono"><span>Фотограф · Таиланд</span><span>Плёнка + цифра</span><span>с 2023</span></div>
+      <div class="eyebrow mono"><span>Свадебный фотограф · Таиланд</span><span>Плёнка + цифра</span><span>с 2023</span></div>
       <h1 class="word"><span class="ln">_____</span>beyond<span class="ln">_</span><span class="name" aria-label="Елена Шадрина"><span>Е</span><span>Л</span><span>Е</span><span>Н</span><span>А</span><i></i><span>Ш</span><span>А</span><span>Д</span><span>Р</span><span>И</span><span>Н</span><span>А</span></span></h1>
-      <p class="lede">Снимаю свадьбы, пары, женские и семейные истории в Паттайе, Бангкоке и на островах. Без идеальности, зато по-настоящему.</p>
+      <p class="lede">Снимаю свадьбы и истории пар в Бангкоке, Паттайе и на островах. А ещё женские и семейные портреты. Без идеальности, зато по-настоящему.</p>
       <div class="hero-actions">
         <a class="btn" href="#contact">Забронировать дату</a>
         <a class="btn ghost" href="#portfolio">Смотреть работы</a>
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <figure class="c1"><img src="img/wedding-02-s.jpg" alt=""></figure>
-      <figure class="c2"><img src="img/women-01-s.jpg" alt=""></figure>
-      <figure class="c3"><img src="img/couple-02-s.jpg" alt=""></figure>
-      <figure class="c4"><img src="img/pregnancy-01-s.jpg" alt=""></figure>
+      <figure class="c1"><img src="img/wed-20-s.jpg" alt=""></figure>
+      <figure class="c2"><img src="img/wed-07-s.jpg" alt=""></figure>
+      <figure class="c3"><img src="img/wed-23-s.jpg" alt=""></figure>
+      <figure class="c4"><img src="img/wed-24-s.jpg" alt=""></figure>
     </div>
   </div>
 </section>
@@ -398,13 +398,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   var CATS={all:'Все',wedding:'Свадьбы',couple:'Пары',women:'Женские',family:'Семьи',pregnancy:'Беременность'};
   // Порядок кадров в контактном листе. Чтобы добавить фото: положите файлы img/<имя>.jpg и img/<имя>-s.jpg и допишите строку.
   var PHOTOS=[
-    ['wedding-02','wedding'],['women-01','women'],['couple-01','couple'],['family-04','family'],
-    ['wedding-01','wedding'],['pregnancy-01','pregnancy'],['women-02','women'],['couple-02','couple'],
-    ['wedding-03','wedding'],['women-03','women'],['couple-03','couple'],['family-02','family'],
-    ['pregnancy-03','pregnancy'],['wedding-05','wedding'],['women-04','women'],['couple-06','couple'],
-    ['film-01','women'],['family-03','family'],['wedding-04','wedding'],['women-05','women'],
-    ['couple-04','couple'],['pregnancy-02','pregnancy'],['wedding-06','wedding'],['women-06','women'],
-    ['family-01','family'],['couple-05','couple']
+    ['wed-20','wedding'],['wed-07','wedding'],['wed-15','wedding'],['wed-03','wedding'],
+    ['wed-24','wedding'],['wed-13','wedding'],['wed-30','wedding'],['wed-22','wedding'],
+    ['wed-09','wedding'],['wed-27','wedding'],['wed-12','wedding'],['wed-06','wedding'],
+    ['wed-31','wedding'],['wed-17','wedding'],['wed-21','wedding'],['wed-02','wedding'],
+    ['wed-23','wedding'],['women-01','women'],['wed-08','wedding'],['couple-01','couple'],
+    ['wed-29','wedding'],['family-04','family'],['wed-11','wedding'],['pregnancy-01','pregnancy'],
+    ['wed-26','wedding'],['women-02','women'],['wed-14','wedding'],['couple-02','couple'],
+    ['wed-01','wedding'],['women-03','women'],['wed-25','wedding'],['couple-03','couple'],
+    ['wed-10','wedding'],['family-02','family'],['wed-32','wedding'],['pregnancy-03','pregnancy'],
+    ['wed-16','wedding'],['women-04','women'],['wed-28','wedding'],['couple-06','couple'],
+    ['wed-04','wedding'],['film-01','women'],['wed-18','wedding'],['family-03','family'],
+    ['wed-19','wedding'],['women-05','women'],['wed-05','wedding'],['couple-04','couple'],
+    ['pregnancy-02','pregnancy'],['women-06','women'],['family-01','family'],['couple-05','couple']
   ];
   var sheet=document.getElementById('sheet'), filters=document.getElementById('filters');
   var counts={all:PHOTOS.length}; PHOTOS.forEach(function(p){counts[p[1]]=(counts[p[1]]||0)+1});
