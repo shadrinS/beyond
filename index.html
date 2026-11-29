@@ -103,7 +103,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .hero .eyebrow span{white-space:nowrap}
   .hero .eyebrow{font-size:10px;letter-spacing:.04em}
   .lede{font-size:15px;text-align:left;hyphens:manual;-webkit-hyphens:manual}
-  .collage{aspect-ratio:1/1.05}
+  .collage{display:none}
 }
 
 /* film strip divider */
@@ -248,8 +248,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="wrap">
     <a class="logo" href="#hero" aria-label="_____beyond_, Елена Шадрина"><span class="ln">_____</span>beyond<span class="ln">_</span><small>Елена Шадрина</small></a>
     <nav class="nav" id="nav" aria-label="Разделы">
-      <a href="#portfolio">Портфолио</a>
       <a href="#about">Обо мне</a>
+      <a href="#portfolio">Портфолио</a>
       <a href="#prices">Услуги и цены</a>
       <a href="#reviews">Отзывы</a>
       <a href="#contact">Контакты</a>
@@ -285,16 +285,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <span>Свадьбы</span><b>▸</b><span>Пары</span><b>▸</b><span>Женские портреты</span><b>▸</b><span>Семьи</span><b>▸</b><span>Беременные</span><b>▸</b><span>Плёнка</span><b>▸</b><span>Паттайя · Бангкок · Пхукет · Ко Лан · Самет</span><b>▸</b>
 </div></div>
 
-<section id="portfolio">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="mono">Контактный лист · 2025–2026</span><h2>Портфолио</h2></div>
-    </div>
-  </div>
-  <div class="sheet" id="sheet"></div>
-</section>
-
-<section id="about" style="padding-top:0">
+<section id="about">
   <div class="wrap">
     <div class="sec-head"><div><span class="mono">Обо мне</span><h2>Привет, я Лена</h2></div></div>
     <div class="about-grid">
@@ -317,6 +308,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <article><h3>Честная обработка</h3><p>Авторский цвет и лёгкая ретушь. Без пластики и изменения черт, чтобы через годы вы узнавали себя.</p></article>
     </div>
   </div>
+</section>
+
+<section id="portfolio" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="mono">Контактный лист · 2025–2026</span><h2>Портфолио</h2></div>
+    </div>
+  </div>
+  <div class="sheet" id="sheet"></div>
 </section>
 
 <section class="prices" id="prices">
