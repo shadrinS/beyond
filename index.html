@@ -58,7 +58,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
 .logo{font-family:var(--f-display);font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:none;white-space:nowrap}
 .logo small{text-transform:uppercase;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-left:10px}
-.nav{display:flex;gap:22px;margin-left:auto}
+.nav{display:flex;gap:22px}
+.top .wrap>.btn{margin-left:auto}
 .nav a{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -250,7 +251,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <canvas id="trail" aria-hidden="true"></canvas>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#hero" aria-label="_____beyond_, Елена Шадрина"><span class="ln">_____</span>beyond<span class="ln">_</span><small>Елена Шадрина</small></a>
     <nav class="nav" id="nav" aria-label="Разделы">
       <a href="#about">Обо мне</a>
       <a href="#portfolio">Портфолио</a>
