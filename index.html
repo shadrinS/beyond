@@ -82,7 +82,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .collage figure{position:absolute;margin:0;box-shadow:0 22px 40px -26px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .collage figure:hover{transform:translateY(-6px) rotate(0deg)!important;z-index:5}
 .collage img{width:100%;height:100%;object-fit:cover}
-.collage figcaption{display:none;position:absolute;left:8px;right:8px;bottom:4px;display:flex;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em}
 .c1{width:46%;height:60%;left:0;top:6%;transform:rotate(-2.5deg)}
 .c2{width:40%;height:50%;left:50%;top:0;transform:rotate(2deg)}
 .c3{width:34%;height:40%;left:30%;top:56%;transform:rotate(1.2deg);z-index:2}
@@ -112,7 +111,6 @@ section{padding-block:clamp(64px,9vw,120px)}
 .frame{break-inside:avoid;margin:0 0 14px;cursor:zoom-in;position:relative}
 .frame img{width:100%;height:auto;background:var(--paper-2);transition:opacity .3s}
 .frame:hover img{opacity:.88}
-.frame figcaption{display:none;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em;padding:7px 2px 8px}
 .frame[hidden]{display:none!important}
 
 /* lightbox */
@@ -235,10 +233,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <figure class="c1"><img src="img/wedding-02-s.jpg" alt=""><figcaption><span>PORTRA 400</span><span>12A</span></figcaption></figure>
-      <figure class="c2"><img src="img/women-01-s.jpg" alt=""><figcaption><span>BANGKOK</span><span>04</span></figcaption></figure>
-      <figure class="c3"><img src="img/couple-02-s.jpg" alt=""><figcaption><span>HP5 PLUS</span><span>27</span></figcaption></figure>
-      <figure class="c4"><img src="img/pregnancy-01-s.jpg" alt=""><figcaption><span>PATTAYA</span><span>9A</span></figcaption></figure>
+      <figure class="c1"><img src="img/wedding-02-s.jpg" alt=""></figure>
+      <figure class="c2"><img src="img/women-01-s.jpg" alt=""></figure>
+      <figure class="c3"><img src="img/couple-02-s.jpg" alt=""></figure>
+      <figure class="c4"><img src="img/pregnancy-01-s.jpg" alt=""></figure>
     </div>
   </div>
 </section>
@@ -404,7 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   PHOTOS.forEach(function(p,i){
     var f=document.createElement('figure'); f.className='frame'; f.dataset.cat=p[1]; f.dataset.i=i; f.tabIndex=0;
     var n=String(i+1).padStart(2,'0');
-    f.innerHTML='<img loading="lazy" decoding="async" src="img/'+p[0]+'-s.jpg" alt="'+CATS[p[1]]+', кадр '+n+'"><figcaption><span>BEYOND '+(i%2?'HP5':'400')+'</span><span>'+n+(i%3===0?'A':'')+'</span></figcaption>';
+    f.innerHTML='<img loading="lazy" decoding="async" src="img/'+p[0]+'-s.jpg" alt="'+CATS[p[1]]+', кадр '+n+'">';
     sheet.appendChild(f);
   });
   filters.addEventListener('click',function(e){
