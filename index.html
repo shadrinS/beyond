@@ -11,14 +11,14 @@
 <meta property="og:image" content="img/wedding-02.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
 <style>
-/* Layout: a contact sheet. Photos sit like frames on a proof print, each with a film-edge label; safelight red marks only actions. */
+/* Layout: a contact sheet of clean, unframed prints; condensed didone headlines over a typewriter-mono body; safelight red marks only actions. */
 :root{
   --paper:#F1F0EC; --paper-2:#E7E5DF; --ink:#151413; --muted:#6C6A65; --line:#D3D0C8;
   --safelight:#B8321F; --on-safelight:#FFF7F2; --frame:#1B1A18;
-  --f-display:"Oswald","Arial Narrow",Impact,sans-serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-display:"Oranienbaum","Didot","Bodoni 72","Times New Roman",serif;
+  --f-body:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --gut:max(16px,env(safe-area-inset-left,0px));
   --gut-r:max(16px,env(safe-area-inset-right,0px));
@@ -35,7 +35,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--safelight);outline-offset:3px}
@@ -43,7 +43,7 @@ a{color:inherit}
 .mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .muted{color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
-h2{font-size:clamp(40px,7vw,88px);font-weight:300}
+h2{font-size:clamp(40px,7vw,88px);font-weight:400}
 h3{font-size:22px;letter-spacing:.03em}
 p{margin:0;max-width:62ch}
 
@@ -74,15 +74,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero .eyebrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:22px;color:var(--muted)}
-.word{font-family:var(--f-display);font-weight:300;font-size:clamp(84px,11.5vw,172px);line-height:.82;letter-spacing:.02em;text-transform:uppercase;margin:0 0 26px -.04em}
+.word{font-family:var(--f-display);font-weight:400;font-size:clamp(84px,11.5vw,172px);line-height:.82;letter-spacing:.02em;text-transform:uppercase;margin:0 0 26px -.04em}
 .word span{display:block;white-space:nowrap;font-size:.2em;letter-spacing:.3em;font-weight:400;margin-top:.5em;padding-left:.15em}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:34ch;margin-bottom:30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .collage{position:relative;aspect-ratio:1/1.02;width:100%}
-.collage figure{position:absolute;margin:0;background:var(--frame);padding:6px 6px 22px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.collage figure{position:absolute;margin:0;box-shadow:0 22px 40px -26px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .collage figure:hover{transform:translateY(-6px) rotate(0deg)!important;z-index:5}
 .collage img{width:100%;height:100%;object-fit:cover}
-.collage figcaption{position:absolute;left:8px;right:8px;bottom:4px;display:flex;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em}
+.collage figcaption{display:none;position:absolute;left:8px;right:8px;bottom:4px;display:flex;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em}
 .c1{width:46%;height:60%;left:0;top:6%;transform:rotate(-2.5deg)}
 .c2{width:40%;height:50%;left:50%;top:0;transform:rotate(2deg)}
 .c3{width:34%;height:40%;left:30%;top:56%;transform:rotate(1.2deg);z-index:2}
@@ -109,10 +109,10 @@ section{padding-block:clamp(64px,9vw,120px)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip sup{font-family:var(--f-mono);font-size:9px;margin-left:4px;opacity:.7}
 .sheet{columns:3 280px;column-gap:14px}
-.frame{break-inside:avoid;margin:0 0 14px;background:var(--frame);padding:6px 6px 0;cursor:zoom-in;position:relative}
+.frame{break-inside:avoid;margin:0 0 14px;cursor:zoom-in;position:relative}
 .frame img{width:100%;height:auto;background:var(--paper-2);transition:opacity .3s}
 .frame:hover img{opacity:.88}
-.frame figcaption{display:flex;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em;padding:7px 2px 8px}
+.frame figcaption{display:none;justify-content:space-between;color:#D9A33B;font:500 9px/1 var(--f-mono);letter-spacing:.12em;padding:7px 2px 8px}
 .frame[hidden]{display:none!important}
 
 /* lightbox */
@@ -130,7 +130,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .portrait{background:var(--paper-2);border:1px dashed var(--line);aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .portrait img{width:100%;height:100%;object-fit:cover}
 .about-text{display:grid;gap:18px;font-size:17px}
-.about-text .big{font-family:var(--f-display);font-weight:300;font-size:clamp(28px,3.4vw,42px);line-height:1.08;text-transform:uppercase;max-width:20ch}
+.about-text .big{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.08;text-transform:uppercase;max-width:20ch}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:12px}
 .facts div{padding:18px 16px 0 0}
 .facts b{display:block;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1}
@@ -147,7 +147,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .prices{background:var(--paper-2)}
 .price-list{border-top:1px solid var(--ink)}
 .price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:16px 32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.price h3{font-size:clamp(24px,2.6vw,32px);font-weight:300}
+.price h3{font-size:clamp(24px,2.6vw,32px);font-weight:400}
 .price .tag{display:block;margin-top:8px;color:var(--muted)}
 .price ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14px}
 .price li::before{content:"— "}
@@ -175,7 +175,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 @media (max-width:900px){.reviews{grid-template-columns:1fr}}
 
 /* places */
-.places{display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--f-display);font-weight:300;font-size:clamp(34px,6vw,76px);text-transform:uppercase;line-height:1.05}
+.places{display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--f-display);font-weight:400;font-size:clamp(34px,6vw,76px);text-transform:uppercase;line-height:1.05}
 .places span:not(:last-child)::after{content:"·";color:var(--safelight);margin:0 .3em}
 .places-note{margin-top:22px;color:var(--muted)}
 
@@ -184,7 +184,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .contact .muted,.contact .mono{color:#9A968E}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
 .links{display:grid;border-top:1px solid #34312D;margin-top:28px}
-.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #34312D;text-decoration:none;font-family:var(--f-display);font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;font-weight:300;transition:color .2s,padding .2s}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #34312D;text-decoration:none;font-family:var(--f-display);font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;font-weight:400;transition:color .2s,padding .2s}
 .links a span{font-family:var(--f-mono);font-size:12px;color:#9A968E;text-transform:none;letter-spacing:.04em}
 .links a:hover{color:#E2533C;padding-left:8px}
 form{display:grid;gap:14px;align-content:start}
