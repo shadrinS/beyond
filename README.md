@@ -7,7 +7,7 @@
 2. В `index.html` найдите список `PHOTOS` и добавьте строку `['имя','жанр']`.
    Жанры: `wedding`, `couple`, `women`, `family`, `pregnancy`.
 
-## Портрет для блока «Обо мне»
+## Портрет в блоке «Обо мне» (img/elena.jpg)
 Положите `img/elena.jpg` и замените заглушку внутри `<div class="portrait">` на
 `<img src="img/elena.jpg" alt="Елена Шадрина">`.
 
