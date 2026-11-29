@@ -12,7 +12,9 @@
 <meta name="description" content="Елена Шадрина — фотограф в Таиланде. Свадьбы, пары, женские портреты, семьи. Цифра и плёнка. Паттайя, Бангкок, Пхукет, острова.">
 <meta property="og:title" content="_____beyond_ · фотограф Елена Шадрина">
 <meta property="og:description" content="Свадьбы, пары, женские и семейные съёмки в Таиланде. Цифра и плёнка.">
-<meta property="og:image" content="img/wed-20.jpg">
+<meta property="og:image" content="https://beyond-photo.com/img/wed-20.jpg">
+<link rel="alternate" hreflang="ru" href="https://beyond-photo.com/">
+<link rel="alternate" hreflang="en" href="https://beyond-photo.com/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
@@ -63,7 +65,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo{font-family:var(--f-display);font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:none;white-space:nowrap}
 .logo small{text-transform:uppercase;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-left:10px}
 .nav{display:flex;gap:22px}
-.top .wrap>.btn{margin-left:auto}
+.lang{margin-left:auto;display:flex;align-items:center;gap:2px;font:500 12px/1 var(--f-mono);letter-spacing:.08em}
+.lang a{text-decoration:none;color:var(--muted);padding:12px 6px;transition:color .2s}
+.lang a:hover,.lang a[aria-current]{color:var(--ink)}
+.lang a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .nav a{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -71,7 +76,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .top .btn{min-height:38px;padding:0 16px}
-.burger{display:none;background:none;border:0;color:var(--ink);font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:10px 0;margin-left:auto}
+.burger{display:none;background:none;border:0;color:var(--ink);font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:10px 0}
 @media (max-width:900px){
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--gut-r) 16px var(--gut)}
   .nav a{padding:12px 0;font-size:15px;color:var(--ink);border-bottom:1px solid var(--line)}
@@ -263,6 +268,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <a href="#reviews">Отзывы</a>
       <a href="#contact">Контакты</a>
     </nav>
+    <div class="lang"><a href="/" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="/en/" lang="en" hreflang="en">EN</a></div>
     <a class="btn" href="#contact">Записаться</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Меню</button>
   </div>
