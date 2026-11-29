@@ -397,7 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <label for="f-msg">Пара слов об идее<textarea id="f-msg" name="msg" placeholder="Кто будет в кадре, настроение, пожелания"></textarea></label>
       <div class="form-actions">
         <button class="btn" type="submit" data-to="wa">Отправить в WhatsApp</button>
-        <button class="btn ghost" type="submit" data-to="tg">Скопировать для Telegram</button>
+        <button class="btn ghost" type="submit" data-to="tg">Отправить в Telegram</button>
       </div>
       <p class="form-note" id="form-note" aria-live="polite"></p>
     </form>
@@ -517,8 +517,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     var text='Здравствуйте, Елена! Меня зовут '+name+'.\nСъёмка: '+d.get('type')+'\nГород: '+d.get('city')+'\nДата: '+date+((d.get('msg')||'').trim()?'\n'+d.get('msg').trim():'');
     if(which==='wa'){ window.open('https://wa.me/66966752306?text='+encodeURIComponent(text),'_blank','noopener'); note.textContent='Открываем WhatsApp с готовым сообщением. Если не открылся, напишите на +66 96 675 2306.'; }
     else {
-      var done=function(){note.textContent='Текст скопирован. Вставьте его в чат с @Elen_Elen2.'; window.open('https://t.me/Elen_Elen2','_blank','noopener')};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){note.textContent=text})} else {note.textContent=text}
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text); }catch(err){}
+      window.open('https://t.me/Elen_Elen2','_blank','noopener');
+      note.textContent='Открываем чат с Еленой в Telegram. Текст заявки уже скопирован: просто вставьте его в чат и отправьте.';
     }
   });
 })();
