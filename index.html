@@ -132,7 +132,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .track::-webkit-scrollbar{display:none}
 .track.drag{scroll-snap-type:none;cursor:grabbing}
 .track.drag .frame{pointer-events:none}
-.frame{margin:0;cursor:zoom-in;position:relative;flex:0 0 auto;width:clamp(190px,16vw,236px);scroll-snap-align:start}
+.frame{margin:0;cursor:zoom-in;position:relative;flex:0 0 auto;width:clamp(240px,calc((min(100vw,var(--wrap)) - 2*var(--gut) - 24px) / 3),392px);scroll-snap-align:start}
 .frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--paper-2);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s;-webkit-user-drag:none;user-select:none}
 .frame{overflow:hidden}
 .frame:hover img{transform:scale(1.03)}
@@ -435,7 +435,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   var sheet=document.getElementById('sheet');
   var frames=PHOTOS.map(function(p,i){
     var f=document.createElement('figure'); f.className='frame'; f.dataset.cat=p[1]; f.dataset.i=i; f.tabIndex=0;
-    f.innerHTML='<img loading="lazy" decoding="async" draggable="false" src="img/'+p[0]+'-s.jpg" alt="'+CATS[p[1]]+', кадр '+String(i+1).padStart(2,'0')+'">';
+    f.innerHTML='<img loading="lazy" decoding="async" draggable="false" src="img/'+p[0]+'-s.jpg" srcset="img/'+p[0]+'-s.jpg 720w, img/'+p[0]+'.jpg 1600w" sizes="(max-width:700px) 54vw, 392px" alt="'+CATS[p[1]]+', кадр '+String(i+1).padStart(2,'0')+'">';
     return f;
   });
   function of(){var c=[].slice.call(arguments); return frames.filter(function(f){return c.indexOf(f.dataset.cat)>-1})}
