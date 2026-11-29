@@ -526,8 +526,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if(which==='wa'){ window.open('https://wa.me/66966752306?text='+encodeURIComponent(text),'_blank','noopener'); note.textContent='Открываем WhatsApp с готовым сообщением. Если не открылся, напишите на +66 96 675 2306.'; }
     else {
       try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text); }catch(err){}
-      window.open('https://t.me/Elen_Elen2','_blank','noopener');
-      note.textContent='Открываем чат с Еленой в Telegram. Текст заявки уже скопирован: просто вставьте его в чат и отправьте.';
+      window.open('https://t.me/Elen_Elen2?text='+encodeURIComponent(text),'_blank','noopener');
+      note.textContent='Открываем чат с Еленой в Telegram с готовым сообщением. Если поле окажется пустым, текст уже скопирован: вставьте его и отправьте.';
     }
   });
 })();
