@@ -62,7 +62,7 @@ PAIRS = [
  ('<span class="mono">Контактный лист · 2025–2026</span><h2>Портфолио</h2>', '<span class="mono">Contact sheet · 2025–2026</span><h2>Portfolio</h2>'),
  # prices
  ('<span class="mono">Услуги и цены · в батах</span><h2>Съёмки</h2>', '<span class="mono">Services &amp; prices · in baht</span><h2>Sessions</h2>'),
- ('Выезд за пределы Паттайи оплачивается отдельно. Оплатить можно и в рублях по курсу.', 'Travel outside Pattaya is charged separately. Payment in rubles at the current rate is also possible.'),
+ ('Выезд за пределы Паттайи оплачивается отдельно. Оплатить можно и в рублях по курсу.', 'Travel outside Pattaya is charged separately.'),
  ('<h3>Цифра + плёнка</h3><span class="tag mono">1,5 часа</span>', '<h3>Digital + film</h3><span class="tag mono">1.5 hours</span>'),
  ('<h3>Цифра</h3><span class="tag mono">1 час</span>', '<h3>Digital</h3><span class="tag mono">1 hour</span>'),
  ('<h3>Плёнка</h3><span class="tag mono">1 час</span>', '<h3>Film</h3><span class="tag mono">1 hour</span>'),
