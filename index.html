@@ -50,6 +50,8 @@ p{margin:0;max-width:62ch}
 .ln{position:relative;color:transparent}
 .word{--ln-h:.035em}
 .ln::after{content:"";position:absolute;left:0;right:0;bottom:var(--ln-b,.02em);height:var(--ln-h,.05em);background:var(--ln-c,var(--ink))}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;mix-blend-mode:difference}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#trail{display:none}}
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -210,6 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </head>
 <body>
 
+<canvas id="trail" aria-hidden="true"></canvas>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#hero" aria-label="_____beyond_, Елена Шадрина"><span class="ln">_____</span>beyond<span class="ln">_</span><small>Елена Шадрина</small></a>
@@ -445,6 +448,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){note.textContent=text})} else {note.textContent=text}
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  // След за курсором: тонкая линия, которая тянется за мышкой и тает. Только для мыши/тачпада.
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var c=document.getElementById('trail'), x=c.getContext('2d'), pts=[], LIFE=320, dpr=1, running=false;
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2); c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.setTransform(dpr,0,0,dpr,0,0)}
+  size(); addEventListener('resize',size);
+  addEventListener('mousemove',function(e){pts.push({x:e.clientX,y:e.clientY,t:performance.now()}); if(!running){running=true; requestAnimationFrame(draw)}},{passive:true});
+  document.addEventListener('mouseleave',function(){pts=[]});
+  function draw(now){
+    while(pts.length&&now-pts[0].t>LIFE) pts.shift();
+    x.clearRect(0,0,innerWidth,innerHeight);
+    if(pts.length>2){
+      x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#fff';
+      for(var i=1;i<pts.length-1;i++){
+        var a=pts[i-1], b=pts[i], n=pts[i+1], k=1-(now-b.t)/LIFE;
+        x.beginPath(); x.lineWidth=0.6+1.6*k; x.globalAlpha=Math.max(0,k);
+        x.moveTo((a.x+b.x)/2,(a.y+b.y)/2); x.quadraticCurveTo(b.x,b.y,(b.x+n.x)/2,(b.y+n.y)/2); x.stroke();
+      }
+      x.globalAlpha=1;
+    }
+    if(pts.length) requestAnimationFrame(draw); else {running=false; x.clearRect(0,0,innerWidth,innerHeight)}
+  }
 })();
 </script>
 </body>
