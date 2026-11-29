@@ -466,7 +466,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 (function(){
   // След за курсором: тонкая линия, которая тянется за мышкой и тает. Только для мыши/тачпада.
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var c=document.getElementById('trail'), x=c.getContext('2d'), pts=[], LIFE=320, dpr=1, running=false;
+  var c=document.getElementById('trail'), x=c.getContext('2d'), pts=[], LIFE=700, dpr=1, running=false;
   function size(){dpr=Math.min(window.devicePixelRatio||1,2); c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.setTransform(dpr,0,0,dpr,0,0)}
   size(); addEventListener('resize',size);
   addEventListener('mousemove',function(e){pts.push({x:e.clientX,y:e.clientY,t:performance.now()}); if(!running){running=true; requestAnimationFrame(draw)}},{passive:true});
@@ -478,7 +478,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#fff';
       for(var i=1;i<pts.length-1;i++){
         var a=pts[i-1], b=pts[i], n=pts[i+1], k=1-(now-b.t)/LIFE;
-        x.beginPath(); x.lineWidth=0.6+1.6*k; x.globalAlpha=Math.max(0,k);
+        x.beginPath(); x.lineWidth=2; x.globalAlpha=Math.min(1,Math.max(0,k*1.6));
         x.moveTo((a.x+b.x)/2,(a.y+b.y)/2); x.quadraticCurveTo(b.x,b.y,(b.x+n.x)/2,(b.y+n.y)/2); x.stroke();
       }
       x.globalAlpha=1;
