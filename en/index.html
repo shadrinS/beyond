@@ -250,6 +250,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#E2533C
 .contact .btn:hover{background:#E2533C;border-color:#E2533C;color:#140806}
 .contact .btn.ghost{background:transparent;color:#ECE8E1}
 .form-note{font-size:13px;color:#9A968E;min-height:1.4em}
+.quick{display:grid;gap:14px;align-content:start}
+.quick .btn{min-height:64px;font-size:14px}
 @media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:420px){.row2{grid-template-columns:1fr}}
 footer{--ln-c:#9A968E;--ln-h:.08em;background:var(--frame);color:#9A968E;border-top:1px solid #34312D}
@@ -400,21 +402,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <a href="https://t.me/beyondElen" target="_blank" rel="noopener">Channel <span>t.me/beyondElen</span></a>
       </nav>
     </div>
-    <form id="book" novalidate>
-      <span class="mono">Booking request</span>
-      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
-      <div class="row2">
-        <label for="f-date">Date<input id="f-date" name="date" type="date"></label>
-        <label for="f-city">City<select id="f-city" name="city"><option>Pattaya</option><option>Bangkok</option><option>Phuket</option><option>Koh Larn / Samet</option><option>Other</option></select></label>
-      </div>
-      <label for="f-type">Session<select id="f-type" name="type"><option>Digital</option><option>Film</option><option>Digital + film</option><option>Express</option><option>Wedding</option><option>Not sure yet</option></select></label>
-      <label for="f-msg">A few words about your idea<textarea id="f-msg" name="msg" placeholder="Who will be in the photos, the mood, any wishes"></textarea></label>
-      <div class="form-actions">
-        <button class="btn" type="submit" data-to="wa">Send via WhatsApp</button>
-        <button class="btn ghost" type="submit" data-to="tg">Send via Telegram</button>
-      </div>
-      <p class="form-note" id="form-note" aria-live="polite"></p>
-    </form>
+    <div class="quick">
+      <span class="mono">Message me directly</span>
+      <a class="btn" href="https://wa.me/66966752306" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn ghost" href="https://t.me/Elen_Elen2" target="_blank" rel="noopener">Message on Telegram</a>
+    </div>
   </div>
 </section>
 </main>
@@ -535,21 +527,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   burger.onclick=function(){var o=top.classList.toggle('open'); burger.setAttribute('aria-expanded',o)};
   document.getElementById('nav').addEventListener('click',function(e){if(e.target.tagName==='A'){top.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 
-  var form=document.getElementById('book'), note=document.getElementById('form-note'), which='wa';
-  form.querySelectorAll('[data-to]').forEach(function(b){b.addEventListener('click',function(){which=b.dataset.to})});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var d=new FormData(form), name=(d.get('name')||'').trim();
-    if(!name){note.textContent='Please tell me your name.'; form.querySelector('#f-name').focus(); return;}
-    var date=d.get('date')?new Date(d.get('date')).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'not chosen yet';
-    var text='Hi Elena! My name is '+name+'.\nSession: '+d.get('type')+'\nCity: '+d.get('city')+'\nDate: '+date+((d.get('msg')||'').trim()?'\n'+d.get('msg').trim():'');
-    if(which==='wa'){ window.open('https://wa.me/66966752306?text='+encodeURIComponent(text),'_blank','noopener'); note.textContent='Opening WhatsApp with your message ready. If it does not open, write to +66 96 675 2306.'; }
-    else {
-      try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text); }catch(err){}
-      window.open('https://t.me/Elen_Elen2?text='+encodeURIComponent(text),'_blank','noopener');
-      note.textContent='Opening a Telegram chat with Elena with your message ready. If the field is empty, the text is already copied: just paste it and send.';
-    }
-  });
 })();
 </script>
 
