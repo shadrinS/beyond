@@ -441,7 +441,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     ['couple-03','couple'],['wed-10','wedding'],['family-02','family'],['wed-32','wedding'],
     ['pregnancy-03','pregnancy'],['wed-16','wedding'],['women-04','women'],['wed-28','wedding'],
     ['couple-06','couple'],['wed-04','wedding'],['film-01','women'],['family-03','family'],
-    ['pregnancy-02','pregnancy'],['women-06','women'],['family-01','family'],['couple-05','couple']
+    ['pregnancy-02','pregnancy'],['women-06','women'],['family-01','family'],['couple-05','couple'],
+    ['wed-33','wedding'],['wed-34','wedding'],['wed-35','wedding'],['wed-36','wedding'],
+    ['wed-37','wedding'],['wed-38','wedding'],['wed-39','wedding'],['wed-40','wedding'],
+    ['wed-41','wedding'],['wed-42','wedding'],['wed-43','wedding'],['wed-44','wedding'],
+    ['wed-45','wedding'],['wed-46','wedding'],['wed-47','wedding'],['wed-48','wedding'],
+    ['wed-49','wedding'],['wed-50','wedding'],['wed-51','wedding'],['wed-52','wedding'],
+    ['wed-53','wedding'],['wed-54','wedding'],['wed-55','wedding'],['wed-56','wedding'],
+    ['wed-57','wedding'],['wed-58','wedding'],['wed-59','wedding'],['wed-60','wedding'],
+    ['wed-61','wedding'],['wed-62','wedding'],['wed-63','wedding'],['wed-64','wedding'],
+    ['wed-65','wedding'],['wed-66','wedding'],['wed-67','wedding'],['wed-68','wedding'],
+    ['wed-69','wedding'],['wed-70','wedding'],['women-07','women'],['couple-07','couple'],
+    ['women-08','women'],['couple-08','couple'],['women-09','women'],['couple-09','couple'],
+    ['women-10','women'],['couple-10','couple'],['women-11','women'],['couple-11','couple'],
+    ['women-12','women'],['women-13','women'],['women-14','women'],['women-15','women'],
+    ['women-16','women'],['women-17','women'],['women-18','women'],['pregnancy-04','pregnancy'],
+    ['pregnancy-05','pregnancy'],['pregnancy-06','pregnancy'],['pregnancy-07','pregnancy'],['pregnancy-08','pregnancy'],
+    ['pregnancy-09','pregnancy'],['pregnancy-10','pregnancy'],['pregnancy-11','pregnancy']
   ];
   var sheet=document.getElementById('sheet');
   var frames=PHOTOS.map(function(p,i){
@@ -452,7 +468,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   function of(){var c=[].slice.call(arguments); return frames.filter(function(f){return c.indexOf(f.dataset.cat)>-1})}
   var wed=of('wedding');
   var GROUPS={
-    desk:[['Свадьбы','Бангкок, сады, пляж',wed.slice(0,16)],['Ещё свадьбы','',wed.slice(16)],['Пары и портреты','',of('couple','women')],['Семьи и беременные','',of('family','pregnancy')]],
+    desk:[['Свадьбы','Бангкок, сады, пляж',wed.slice(0,Math.ceil(wed.length/2))],['Ещё свадьбы','',wed.slice(Math.ceil(wed.length/2))],['Пары и портреты','',of('couple','women')],['Семьи и беременные','',of('family','pregnancy')]],
     phone:[['Свадьбы','',wed],['Пары и портреты','',of('couple','women','family','pregnancy')]]
   };
   var phoneMQ=window.matchMedia('(max-width:700px)'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, list=[];
