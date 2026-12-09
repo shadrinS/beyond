@@ -288,7 +288,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
     <div class="collage" aria-hidden="true">
       <figure class="c1"><img src="img/wed-20-s.jpg" alt=""></figure>
-      <figure class="c2"><img src="img/wed-07-s.jpg" alt=""></figure>
+      <figure class="c2"><img src="img/wed-15-s.jpg" alt=""></figure>
       <figure class="c3"><img src="img/wed-23-s.jpg" alt=""></figure>
       <figure class="c4"><img src="img/wed-24-s.jpg" alt=""></figure>
     </div>
@@ -432,19 +432,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   var CATS={all:'Все',wedding:'Свадьбы',couple:'Пары',women:'Женские',family:'Семьи',pregnancy:'Беременные'};
   // Порядок кадров в контактном листе. Чтобы добавить фото: положите файлы img/<имя>.jpg и img/<имя>-s.jpg и допишите строку.
   var PHOTOS=[
-    ['wed-20','wedding'],['wed-07','wedding'],['wed-15','wedding'],['wed-03','wedding'],
-    ['wed-24','wedding'],['wed-13','wedding'],['wed-30','wedding'],['wed-22','wedding'],
-    ['wed-09','wedding'],['wed-27','wedding'],['wed-12','wedding'],['wed-06','wedding'],
-    ['wed-31','wedding'],['wed-17','wedding'],['wed-21','wedding'],['wed-02','wedding'],
-    ['wed-23','wedding'],['women-01','women'],['wed-08','wedding'],['couple-01','couple'],
-    ['wed-29','wedding'],['family-04','family'],['wed-11','wedding'],['pregnancy-01','pregnancy'],
-    ['wed-26','wedding'],['women-02','women'],['wed-14','wedding'],['couple-02','couple'],
-    ['wed-01','wedding'],['women-03','women'],['wed-25','wedding'],['couple-03','couple'],
-    ['wed-10','wedding'],['family-02','family'],['wed-32','wedding'],['pregnancy-03','pregnancy'],
-    ['wed-16','wedding'],['women-04','women'],['wed-28','wedding'],['couple-06','couple'],
-    ['wed-04','wedding'],['film-01','women'],['wed-18','wedding'],['family-03','family'],
-    ['wed-19','wedding'],['women-05','women'],['wed-05','wedding'],['couple-04','couple'],
-    ['pregnancy-02','pregnancy'],['women-06','women'],['family-01','family'],['couple-05','couple']
+    ['wed-20','wedding'],['wed-15','wedding'],['wed-03','wedding'],['wed-24','wedding'],
+    ['wed-13','wedding'],['wed-30','wedding'],['wed-22','wedding'],['wed-09','wedding'],
+    ['wed-12','wedding'],['wed-17','wedding'],['wed-23','wedding'],['women-01','women'],
+    ['wed-08','wedding'],['couple-01','couple'],['wed-29','wedding'],['family-04','family'],
+    ['wed-11','wedding'],['pregnancy-01','pregnancy'],['wed-26','wedding'],['women-02','women'],
+    ['wed-14','wedding'],['couple-02','couple'],['wed-01','wedding'],['women-03','women'],
+    ['couple-03','couple'],['wed-10','wedding'],['family-02','family'],['wed-32','wedding'],
+    ['pregnancy-03','pregnancy'],['wed-16','wedding'],['women-04','women'],['wed-28','wedding'],
+    ['couple-06','couple'],['wed-04','wedding'],['film-01','women'],['family-03','family'],
+    ['wed-05','wedding'],['couple-04','couple'],['pregnancy-02','pregnancy'],['women-06','women'],
+    ['family-01','family'],['couple-05','couple']
   ];
   var sheet=document.getElementById('sheet');
   var frames=PHOTOS.map(function(p,i){
