@@ -119,9 +119,6 @@ PAIRS = [
  ('Напишите удобным способом. Отвечаю обычно в течение дня по времени Таиланда.', 'Message me whichever way suits you. I usually reply within a day, Thailand time.'),
  ('aria-label="Контакты"', 'aria-label="Contacts"'),
  ('>Канал <span>', '>Channel <span>'),
- ('<span class="mono">Написать сразу</span>', '<span class="mono">Message me directly</span>'),
- ('>Написать в WhatsApp<', '>Message on WhatsApp<'),
- ('>Написать в Telegram<', '>Message on Telegram<'),
  # footer, lightbox
  ('</span> · Елена Шадрина</span><span>Фотограф в Таиланде</span>', '</span> · Elena Shadrina</span><span>Photographer in Thailand</span>'),
  ('aria-label="Просмотр фото"', 'aria-label="Photo viewer"'),
